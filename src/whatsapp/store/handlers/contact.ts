@@ -36,13 +36,13 @@ export default function contactHandler(sessionId: string, event: BaileysEventEmi
 			logger.info({ newContacts: contacts.length }, "Synced contacts");
 			emitEvent("contacts.set", sessionId, { contacts: processedContacts });
 		} catch (e) {
-			logger.error(e, "An error occured during contacts set");
+			logger.error(e, "An error occurred during contacts set");
 			emitEvent(
 				"contacts.set",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during contacts set: ${e.message}`,
+				`An error occurred during contacts set: ${e.message}`,
 			);
 		}
 	};
@@ -95,13 +95,13 @@ export default function contactHandler(sessionId: string, event: BaileysEventEmi
 				if (e instanceof PrismaClientKnownRequestError && e.code === "P2025") {
 					return logger.info({ update }, "Got update for non existent contact");
 				}
-				logger.error(e, "An error occured during contact update");
+				logger.error(e, "An error occurred during contact update");
 				emitEvent(
 					"contacts.update",
 					sessionId,
 					undefined,
 					"error",
-					`An error occured during contact update: ${e.message}`,
+					`An error occurred during contact update: ${e.message}`,
 				);
 			}
 		}

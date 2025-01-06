@@ -25,7 +25,7 @@ export async function useSession(sessionId: string): Promise<{
 				where: { sessionId_id: { id, sessionId } },
 			});
 		} catch (e) {
-			logger.error(e, "An error occured during session write");
+			logger.error(e, "An error occurred during session write");
 		}
 	};
 
@@ -46,7 +46,7 @@ export async function useSession(sessionId: string): Promise<{
 			if (e instanceof PrismaClientKnownRequestError && e.code === "P2025") {
 				logger.info({ id }, "Trying to read non existent session data");
 			} else {
-				logger.error(e, "An error occured during session read");
+				logger.error(e, "An error occurred during session read");
 			}
 			return null;
 		}
@@ -59,7 +59,7 @@ export async function useSession(sessionId: string): Promise<{
 				where: { sessionId_id: { id: fixId(id), sessionId } },
 			});
 		} catch (e) {
-			logger.error(e, "An error occured during session delete");
+			logger.error(e, "An error occurred during session delete");
 		}
 	};
 

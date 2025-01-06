@@ -44,7 +44,7 @@ class WhatsappService {
 		});
 		for (const { sessionId, data } of storedSessions) {
 			const { readIncomingMessages, ...socketConfig } = JSON.parse(data);
-			WhatsappService.createSession({ sessionId, readIncomingMessages, socketConfig });
+			await WhatsappService.createSession({ sessionId, readIncomingMessages, socketConfig });
 		}
 	}
 
@@ -142,7 +142,7 @@ class WhatsappService {
 						res.status(500).json({ error: "Unable to generate QR" });
 					}
 				}
-				destroy();
+				await destroy();
 			}
 		};
 
@@ -171,7 +171,7 @@ class WhatsappService {
 				(qr && currentGenerations >= env.SSE_MAX_QR_GENERATION)
 			) {
 				res && !res.writableEnded && res.end();
-				destroy();
+				await destroy();
 				return;
 			}
 
@@ -188,9 +188,10 @@ class WhatsappService {
 			: handleNormalConnectionUpdate;
 		const { state, saveCreds } = await useSession(sessionId);
 		const socket = makeWASocket({
-			printQRInTerminal: true,
+			printQRInTerminal: false,
 			browser: [env.BOT_NAME || "Whatsapp Bot", "Chrome", "3.0"],
 			generateHighQualityLinkPreview: true,
+			syncFullHistory: false,
 			...socketConfig,
 			auth: {
 				creds: state.creds,
@@ -205,6 +206,9 @@ class WhatsappService {
 				});
 				return (data?.message || undefined) as proto.IMessage | undefined;
 			},
+			shouldSyncHistoryMessage: () => {
+				return false;
+			}
 		});
 
 		const store = new Store(sessionId, socket.ev);
@@ -275,7 +279,7 @@ class WhatsappService {
 	}
 
 	static async deleteSession(sessionId: string) {
-		WhatsappService.sessions.get(sessionId)?.destroy();
+		await WhatsappService.sessions.get(sessionId)?.destroy();
 	}
 
 	static sessionExists(sessionId: string) {

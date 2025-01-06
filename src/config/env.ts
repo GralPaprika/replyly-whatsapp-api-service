@@ -17,6 +17,7 @@ interface CustomProcessEnv {
 	MAX_RECONNECT_RETRIES?: number;
 	SSE_MAX_QR_GENERATION?: number;
 	SESSION_CONFIG_ID?: string;
+	PULL_CHAT_HISTORY?: boolean;
 	API_KEY?: string;
 }
 
@@ -34,6 +35,7 @@ const envSchema = z
 		MAX_RECONNECT_RETRIES: z.number().default(5),
 		SSE_MAX_QR_GENERATION: z.number().default(5),
 		SESSION_CONFIG_ID: z.string().optional().default("session-config"),
+		PULL_CHAT_HISTORY: z.boolean().default(false),
 		API_KEY: z.string(),
 	})
 	.superRefine((data, ctx) => {
@@ -65,6 +67,7 @@ const processEnv: Partial<CustomProcessEnv> = {
 		? Number(process.env.SSE_MAX_QR_GENERATION)
 		: undefined,
 	SESSION_CONFIG_ID: process.env.SESSION_CONFIG_ID,
+	PULL_CHAT_HISTORY: process.env.PULL_CHAT_HISTORY === "true",
 	API_KEY: process.env.API_KEY,
 };
 

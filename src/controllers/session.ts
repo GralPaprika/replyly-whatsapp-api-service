@@ -18,7 +18,7 @@ export const add: RequestHandler = async (req, res) => {
 
 	if (WhatsappService.sessionExists(sessionId))
 		return res.status(400).json({ error: "Session already exists" });
-	WhatsappService.createSession({ sessionId, res, readIncomingMessages, socketConfig });
+	await WhatsappService.createSession({ sessionId, res, readIncomingMessages, socketConfig });
 };
 
 export const addSSE: RequestHandler = async (req, res) => {
@@ -34,7 +34,7 @@ export const addSSE: RequestHandler = async (req, res) => {
 		res.end();
 		return;
 	}
-	WhatsappService.createSession({ sessionId, res, SSE: true });
+	await WhatsappService.createSession({ sessionId, res, SSE: true });
 };
 
 export const del: RequestHandler = async (req, res) => {

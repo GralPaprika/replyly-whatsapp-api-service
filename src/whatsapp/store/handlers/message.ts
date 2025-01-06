@@ -30,13 +30,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 			});
 			logger.info({ messages: messages.length }, "Synced messages");
 		} catch (e) {
-			logger.error(e, "An error occured during messages set");
+			logger.error(e, "An error occurred during messages set");
 			emitEvent(
 				"messages.upsert",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during messages set: ${e.message}`,
+				`An error occurred during messages set: ${e.message}`,
 			);
 		}
 	};
@@ -81,13 +81,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 							]);
 						}
 					} catch (e) {
-						logger.error(e, "An error occured during message upsert");
+						logger.error(e, "An error occurred during message upsert");
 						emitEvent(
 							"messages.upsert",
 							sessionId,
 							undefined,
 							"error",
-							`An error occured during message upsert: ${e.message}`,
+							`An error occurred during message upsert: ${e.message}`,
 						);
 					}
 				}
@@ -131,13 +131,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 					emitEvent("messages.update", sessionId, { messages: processedMessage });
 				});
 			} catch (e) {
-				logger.error(e, "An error occured during message update");
+				logger.error(e, "An error occurred during message update");
 				emitEvent(
 					"messages.update",
 					sessionId,
 					undefined,
 					"error",
-					`An error occured during message update: ${e.message}`,
+					`An error occurred during message update: ${e.message}`,
 				);
 			}
 		}
@@ -157,13 +157,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 			});
 			emitEvent("messages.delete", sessionId, { message: item });
 		} catch (e) {
-			logger.error(e, "An error occured during message delete");
+			logger.error(e, "An error occurred during message delete");
 			emitEvent(
 				"messages.delete",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during message delete: ${e.message}`,
+				`An error occurred during message delete: ${e.message}`,
 			);
 		}
 	};
@@ -210,13 +210,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 					emitEvent("message-receipt.update", sessionId, { message: { key, receipt } });
 				});
 			} catch (e) {
-				logger.error(e, "An error occured during message receipt update");
+				logger.error(e, "An error occurred during message receipt update");
 				emitEvent(
 					"message-receipt.update",
 					sessionId,
 					undefined,
 					"error",
-					`An error occured during message receipt update: ${e.message}`,
+					`An error occurred during message receipt update: ${e.message}`,
 				);
 			}
 		}
@@ -257,13 +257,13 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 					emitEvent("messages.reaction", sessionId, { message: { key, reaction } });
 				});
 			} catch (e) {
-				logger.error(e, "An error occured during message reaction update");
+				logger.error(e, "An error occurred during message reaction update");
 				emitEvent(
 					"messages.reaction",
 					sessionId,
 					undefined,
 					"error",
-					`An error occured during message reaction update: ${e.message}`,
+					`An error occurred during message reaction update: ${e.message}`,
 				);
 			}
 		}

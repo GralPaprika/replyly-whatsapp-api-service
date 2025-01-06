@@ -33,7 +33,7 @@ export const list: RequestHandler = async (req, res) => {
 					: null,
 		});
 	} catch (e) {
-		const message = "An error occured during group list";
+		const message = "An error occurred during group list";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -46,7 +46,7 @@ export const find: RequestHandler = async (req, res) => {
 		const data = await session.groupMetadata(jid);
 		res.status(200).json(data);
 	} catch (e) {
-		const message = "An error occured during group metadata fetch";
+		const message = "An error occurred during group metadata fetch";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -84,7 +84,7 @@ export const create: RequestHandler = async (req, res) => {
 					: null,
 		});
 	} catch (e) {
-		const message = "An error occured during group creation";
+		const message = "An error occurred during group creation";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -103,12 +103,12 @@ export const updateParticipants: RequestHandler = async (req, res) => {
 		}
 
 		const listNumbersNotExists: string[] = [];
-		participants.forEach(async (participant) => {
+		for (const participant of participants) {
 			const exists = await WhatsappService.jidExists(session, participant);
 			if (!exists) {
 				listNumbersNotExists.push(participant);
 			}
-		});
+		}
 
 		const data = await session.groupParticipantsUpdate(jid, participants, action);
 		res.status(200).json({
@@ -119,7 +119,7 @@ export const updateParticipants: RequestHandler = async (req, res) => {
 					: null,
 		});
 	} catch (e) {
-		const message = "An error occured during group participants update";
+		const message = "An error occurred during group participants update";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -140,7 +140,7 @@ export const updateSubject: RequestHandler = async (req, res) => {
 			message: "Group subject updated",
 		});
 	} catch (e) {
-		const message = "An error occured during group subject update";
+		const message = "An error occurred during group subject update";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -157,7 +157,7 @@ export const updateSetting: RequestHandler = async (req, res) => {
 			message: "Group setting updated",
 		});
 	} catch (e) {
-		const message = "An error occured during group setting update";
+		const message = "An error occurred during group setting update";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -174,7 +174,7 @@ export const updateDescription: RequestHandler = async (req, res) => {
 			message: "Group description updated",
 		});
 	} catch (e) {
-		const message = "An error occured during group subject update";
+		const message = "An error occurred during group subject update";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -189,7 +189,7 @@ export const leave: RequestHandler = async (req, res) => {
 			message: "Group leaved",
 		});
 	} catch (e) {
-		const message = "An error occured during group leave";
+		const message = "An error occurred during group leave";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}

@@ -1,7 +1,8 @@
 import type { EventsType } from "@/types/websocket";
-import type { SocketServer } from "../server/websocket-server";
+import type { SocketServer } from "@/server/websocket-server";
 import env from "@/config/env";
 import axios from "axios";
+import eventsToWatch from "@/config/events-to-watch.json";
 
 let socketServer: SocketServer | null = null;
 export function initializeSocketEmitter(server: SocketServer) {
@@ -15,8 +16,8 @@ export function emitEvent(
 	status: "success" | "error" = "success",
 	message?: string,
 ) {
-	if (env.ENABLE_WEBHOOK) {
-		sendWebhook(event, sessionId, data, status, message);
+	if (env.ENABLE_WEBHOOK && eventsToWatch.includes(event)) {
+		sendWebhook(event, sessionId, data, status, message).finally();
 	}
 
 	if (!socketServer) {

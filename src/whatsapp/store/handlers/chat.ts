@@ -36,13 +36,13 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
 				emitEvent("chats.set", sessionId, { chats: processedChats });
 			});
 		} catch (e) {
-			logger.error(e, "An error occured during chats set");
+			logger.error(e, "An error occurred during chats set");
 			emitEvent(
 				"chats.set",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during chats set: ${e.message}`,
+				`An error occurred during chats set: ${e.message}`,
 			);
 		}
 	};
@@ -65,13 +65,13 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
 			);
 			emitEvent("chats.upsert", sessionId, { chats: results });
 		} catch (e) {
-			logger.error(e, "An error occured during chats upsert");
+			logger.error(e, "An error occurred during chats upsert");
 			emitEvent(
 				"chats.upsert",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during chats upsert: ${e.message}`,
+				`An error occurred during chats upsert: ${e.message}`,
 			);
 		}
 	};
@@ -84,12 +84,12 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
             const existingChat = await model.findUnique({
                where: { sessionId_id: { id: update.id!, sessionId } },
             });
-   
+
             if (!existingChat) {
                logger.info({ update }, "Chat not found, skipping update");
-               continue; 
+               continue;
             }
-   
+
             await model.update({
                select: { pkId: true },
                data: {
@@ -108,7 +108,7 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
             if (e instanceof PrismaClientKnownRequestError && e.code === "P2025") {
                return logger.info({ update }, "Got update for non existent chat");
             }
-   
+
             // Emit event error
             emitEvent(
                "chats.update",
@@ -121,7 +121,7 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
          }
       }
    };
-   
+
 
 	const del: BaileysEventHandler<"chats.delete"> = async (ids) => {
 		try {
@@ -130,13 +130,13 @@ export default function chatHandler(sessionId: string, event: BaileysEventEmitte
 			});
 			emitEvent("chats.delete", sessionId, { chats: ids });
 		} catch (e) {
-			logger.error(e, "An error occured during chats delete");
+			logger.error(e, "An error occurred during chats delete");
 			emitEvent(
 				"chats.delete",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during chats delete: ${e.message}`,
+				`An error occurred during chats delete: ${e.message}`,
 			);
 		}
 	};

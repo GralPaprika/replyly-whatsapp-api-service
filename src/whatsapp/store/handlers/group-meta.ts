@@ -27,13 +27,13 @@ export default function groupMetadataHandler(sessionId: string, event: BaileysEv
 			);
 			emitEvent("groups.upsert", sessionId, { groups: results });
 		} catch (e) {
-			logger.error(e, "An error occured during groups upsert");
+			logger.error(e, "An error occurred during groups upsert");
 			emitEvent(
 				"groups.upsert",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during groups upsert: ${e.message}`,
+				`An error occurred during groups upsert: ${e.message}`,
 			);
 		}
 	};
@@ -51,13 +51,13 @@ export default function groupMetadataHandler(sessionId: string, event: BaileysEv
 			} catch (e) {
 				if (e instanceof PrismaClientKnownRequestError && e.code === "P2025")
 					return logger.info({ update }, "Got metadata update for non existent group");
-				logger.error(e, "An error occured during group metadata update");
+				logger.error(e, "An error occurred during group metadata update");
 				emitEvent(
 					"groups.update",
 					sessionId,
 					undefined,
 					"error",
-					`An error occured during group metadata update: ${e.message}`,
+					`An error occurred during group metadata update: ${e.message}`,
 				);
 			}
 		}
@@ -124,13 +124,13 @@ export default function groupMetadataHandler(sessionId: string, event: BaileysEv
 				participants,
 			});
 		} catch (e) {
-			logger.error(e, "An error occured during group participants update");
+			logger.error(e, "An error occurred during group participants update");
 			emitEvent(
 				"group-participants.update",
 				sessionId,
 				undefined,
 				"error",
-				`An error occured during group participants update: ${e.message}`,
+				`An error occurred during group participants update: ${e.message}`,
 			);
 		}
 	};

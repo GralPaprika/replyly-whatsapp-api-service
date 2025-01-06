@@ -29,7 +29,7 @@ export const list: RequestHandler = async (req, res) => {
 					: null,
 		});
 	} catch (e) {
-		const message = "An error occured during message list";
+		const message = "An error occurred during message list";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -49,7 +49,7 @@ export const send: RequestHandler = async (req, res) => {
 		emitEvent("send.message", sessionId, { jid: validJid, result });
 		res.status(200).json(result);
 	} catch (e) {
-		const message = "An error occured during message send";
+		const message = "An error occurred during message send";
 		logger.error(e, message);
 		emitEvent(
 			"send.message",
@@ -86,7 +86,7 @@ export const sendBulk: RequestHandler = async (req, res) => {
 			results.push({ index, result });
 			emitEvent("send.message", sessionId, { jid, result });
 		} catch (e) {
-			const message = "An error occured during message send";
+			const message = "An error occurred during message send";
 			logger.error(e, message);
 			errors.push({ index, error: message });
 			emitEvent("send.message", sessionId, undefined, "error", message + ": " + e.message);
@@ -116,7 +116,7 @@ export const download: RequestHandler = async (req, res) => {
 		res.write(buffer);
 		res.end();
 	} catch (e) {
-		const message = "An error occured during message media download";
+		const message = "An error occurred during message media download";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -152,7 +152,7 @@ export const deleteMessage: RequestHandler = async (req, res) => {
 
 		res.status(200).json(result);
 	} catch (e) {
-		const message = "An error occured during message delete";
+		const message = "An error occurred during message delete";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
@@ -187,7 +187,7 @@ export const deleteMessageForMe: RequestHandler = async (req, res) => {
 
 		res.status(200).json(result);
 	} catch (e) {
-		const message = "An error occured during message delete";
+		const message = "An error occurred during message delete";
 		logger.error(e, message);
 		res.status(500).json({ error: message });
 	}
