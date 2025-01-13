@@ -12,6 +12,19 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 	const model = prisma.message;
 	let listening = false;
 
+	const isSentFromServer = async (remoteJid: string, id: string) => {
+		return (await model.findUnique({
+			select: { sentFromServer: true },
+			where: {
+				sessionId_remoteJid_id: {
+					remoteJid: remoteJid,
+					id: id!,
+					sessionId,
+				},
+			},
+		}))?.sentFromServer ?? false;
+	};
+
 	const set: BaileysEventHandler<"messaging-history.set"> = async ({ messages, isLatest }) => {
 		try {
 			await prisma.$transaction(async (tx) => {
@@ -67,7 +80,14 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 								},
 							},
 						});
-						emitEvent("messages.upsert", sessionId, { messages: data });
+
+						const sentFromServer = await isSentFromServer(jid, message.key.id!);
+						emitEvent("messages.upsert", sessionId, {
+							messages: {
+								...data,
+								sentFromServer,
+							}
+						});
 
 						const chatExists =
 							(await prisma.chat.count({ where: { id: jid, sessionId } })) > 0;
@@ -219,6 +239,7 @@ export default function messageHandler(sessionId: string, event: BaileysEventEmi
 					`An error occurred during message receipt update: ${e.message}`,
 				);
 			}
+
 		}
 	};
 

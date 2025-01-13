@@ -1,12 +1,12 @@
-import type { proto, WAGenericMediaMessage, WAMessage } from "baileys";
+import type {proto, WAGenericMediaMessage, WAMessage} from "baileys";
 import { downloadMediaMessage } from "baileys";
-import { serializePrisma, delay as delayMs, logger, emitEvent } from "@/utils";
+import {serializePrisma, delay as delayMs, logger, emitEvent, transformPrisma} from "@/utils";
 import type { RequestHandler } from "express";
 import type { Message } from "@prisma/client";
 import { prisma } from "@/config/database";
 import WhatsappService from "@/whatsapp/service";
 import { updatePresence } from "./misc";
-import { WAPresence } from "@/types";
+import {type MakeTransformedPrisma, WAPresence} from "@/types";
 
 export const list: RequestHandler = async (req, res) => {
 	try {
@@ -46,6 +46,7 @@ export const send: RequestHandler = async (req, res) => {
 
 		await updatePresence(session, WAPresence.Available, validJid);
 		const result = await session.sendMessage(validJid, message, options);
+		await upsert(sessionId, validJid, result);
 		emitEvent("send.message", sessionId, { jid: validJid, result });
 		res.status(200).json(result);
 	} catch (e) {
@@ -192,3 +193,26 @@ export const deleteMessageForMe: RequestHandler = async (req, res) => {
 		res.status(500).json({ error: message });
 	}
 };
+
+async function upsert(sessionId: string, jid: string, message: proto.IWebMessageInfo) {
+	const data = transformPrisma(message) as MakeTransformedPrisma<Message>;
+
+	await prisma.message.upsert({
+		select: { pkId: true },
+		create: {
+			...data,
+			remoteJid: jid,
+			id: message.key.id!,
+			sessionId,
+			sentFromServer: true,
+		},
+		update: { ...data, sentFromServer: true },
+		where: {
+			sessionId_remoteJid_id: {
+				remoteJid: jid,
+				id: message.key.id!,
+				sessionId,
+			},
+		},
+	});
+}
