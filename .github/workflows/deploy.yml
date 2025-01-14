@@ -66,6 +66,8 @@ jobs:
                 gcloud compute ssh ${{ secrets.GCP_VM_NAME }} --zone ${{ secrets.GCP_VM_REGION }} --command "
                 sudo apt-get update &&
                 sudo apt-get install -y docker.io &&
+                sudo usermod -aG docker \$USER &&
+                newgrp docker &&
                 sudo systemctl start docker &&
                 sudo systemctl enable docker &&
                 docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA &&
