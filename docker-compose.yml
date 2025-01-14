@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+    app:
+        container_name: replyly-whatsapp-service
+        build:
+            context: .
+            dockerfile: ./docker/Dockerfile.dev
+        volumes:
+            - '.:/app'
+            - /app/node_modules
+            - prisma:/prisma
+        ports:
+            - "3000:3000"
+        environment:
+            DATABASE_URL: ${DATABASE_URL}
+            PORT: ${PORT}
+            NODE_ENV: ${NODE_ENV}
+            URL_WEBHOOK: ${URL_WEBHOOK}
+            ENABLE_WEBHOOK: ${ENABLE_WEBHOOK}
+            ENABLE_WEBSOCKET: ${ENABLE_WEBSOCKET}
+            BOT_NAME: ${BOT_NAME}
+            LOG_LEVEL: ${LOG_LEVEL}
+            RECONNECT_INTERVAL: ${RECONNECT_INTERVAL}
+            MAX_RECONNECT_RETRIES: ${MAX_RECONNECT_RETRIES}
+            SSE_MAX_QR_GENERATION: ${SSE_MAX_QR_GENERATION}
+            SESSION_CONFIG_ID: ${SESSION_CONFIG_ID}
+            PULL_CHAT_HISTORY: ${PULL_CHAT_HISTORY}
+            API_KEY: ${API_KEY}
+        networks:
+            - wpp-net
+
+volumes:
+    prisma:
+
+networks:
+    wpp-net:
+        driver: bridge
