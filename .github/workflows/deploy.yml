@@ -32,14 +32,14 @@ jobs:
             - name: Set up gcloud CLI
               uses: google-github-actions/setup-gcloud@v1
               with:
-                  project_id: your-gcp-project-id
+                  project_id: ${{ secrets.GCP_PROJECT_ID }}
                   service_account_key: ${{ secrets.GCP_SA_KEY }}
 
             - name: Build Docker image
-              run: docker build -t gcr.io/your-gcp-project-id/your-app-name:$GITHUB_SHA .
+              run: docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_APP_NAME }}:$GITHUB_SHA .
 
             - name: Push Docker image
-              run: docker push gcr.io/your-gcp-project-id/your-app-name:$GITHUB_SHA
+              run: docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_APP_NAME }}:$GITHUB_SHA
 
             - name: Set up environment variables
               run: |
@@ -60,9 +60,9 @@ jobs:
 
             - name: Deploy to Google Cloud VM
               run: |
-                  gcloud compute ssh your-vm-instance-name --zone your-vm-zone --command "
-                  docker pull gcr.io/your-gcp-project-id/your-app-name:$GITHUB_SHA &&
-                  docker stop your-app-container || true &&
-                  docker rm your-app-container || true &&
-                  docker run -d --name your-app-container -p 3030:3030 gcr.io/your-gcp-project-id/your-app-name:$GITHUB_SHA
+                  gcloud compute ssh ${{ secrets.GCP_VM_NAME }} --zone ${{ secrets.GCP_VM_REGION }} --command "
+                  docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_APP_NAME }}:$GITHUB_SHA &&
+                  docker stop replyly-whatsapp-service || true &&
+                  docker rm replyly-whatsapp-service || true &&
+                  docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_APP_NAME }}:$GITHUB_SHA
                   "
