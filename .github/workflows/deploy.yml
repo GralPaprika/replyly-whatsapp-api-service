@@ -64,10 +64,9 @@ jobs:
             - name: Deploy to Google Cloud VM
               run: |
                 gcloud compute ssh ${{ secrets.GCP_VM_NAME }} --zone ${{ secrets.GCP_VM_REGION }} --command "
-                sudo apt-get update &&
-                sudo apt-get install -y docker.io &&
-                sudo systemctl start docker &&
-                sudo systemctl enable docker &&
+                echo ${{ secrets.GCP_SA_KEY }} >> /tmp/key.json &&
+                export GOOGLE_APPLICATION_CREDENTIALS=/tmp/key.json &&
+                gcloud auth activate-service-account --key-file=/tmp/key.json &&
                 docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
                 docker stop replyly-whatsapp-service || true &&
                 docker rm replyly-whatsapp-service || true &&
