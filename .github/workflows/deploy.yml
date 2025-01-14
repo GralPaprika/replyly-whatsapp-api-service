@@ -68,6 +68,7 @@ jobs:
                 sudo apt-get install -y docker.io &&
                 sudo systemctl start docker &&
                 sudo systemctl enable docker &&
+                sudo docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA &&
                 sudo docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA &&
                 sudo docker stop replyly-whatsapp-service || true &&
                 sudo docker rm replyly-whatsapp-service || true &&

@@ -5,13 +5,13 @@ services:
         container_name: replyly-whatsapp-service
         build:
             context: .
-            dockerfile: ./docker/Dockerfile.dev
+            dockerfile: ./docker/Dockerfile
         volumes:
             - '.:/app'
             - /app/node_modules
             - prisma:/prisma
         ports:
-            - "3000:3000"
+            - "3030:3030"
         environment:
             DATABASE_URL: ${DATABASE_URL}
             PORT: ${PORT}
