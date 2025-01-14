@@ -39,10 +39,10 @@ jobs:
               run: gcloud auth configure-docker
 
             - name: Build Docker image
-              run: docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA .
+              run: docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 .
 
             - name: Push Docker image
-              run: docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA
+              run: docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0
 
             - name: Set up environment variables
               run: |
@@ -68,8 +68,8 @@ jobs:
                 sudo apt-get install -y docker.io &&
                 sudo systemctl start docker &&
                 sudo systemctl enable docker &&
-                sudo docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA &&
+                sudo docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
                 sudo docker stop replyly-whatsapp-service || true &&
                 sudo docker rm replyly-whatsapp-service || true &&
-                sudo docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:$GITHUB_SHA
+                sudo docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0
                 "
