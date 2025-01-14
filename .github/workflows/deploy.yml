@@ -63,13 +63,16 @@ jobs:
 
             - name: Deploy to Google Cloud VM
               run: |
-                gcloud compute ssh ${{ secrets.GCP_VM_NAME }} --zone ${{ secrets.GCP_VM_REGION }} --command "
-                sudo apt-get update &&
-                sudo apt-get install -y docker.io &&
-                sudo systemctl start docker &&
-                sudo systemctl enable docker &&
-                sudo docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
-                sudo docker stop replyly-whatsapp-service || true &&
-                sudo docker rm replyly-whatsapp-service || true &&
-                sudo docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0
-                "
+                  gcloud compute ssh ${{ secrets.GCP_VM_NAME }} --zone ${{ secrets.GCP_VM_REGION }} --command "
+                  export GOOGLE_APPLICATION_CREDENTIALS='/home/${{ secrets.GCP_VM_USER }}/service-account-key.json' &&
+                  sudo apt-get update &&
+                  sudo apt-get install -y docker.io &&
+                  sudo systemctl start docker &&
+                  sudo systemctl enable docker &&
+                  gcloud auth activate-service-account --key-file=\$GOOGLE_APPLICATION_CREDENTIALS &&
+                  gcloud auth configure-docker &&
+                  sudo docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
+                  sudo docker stop replyly-whatsapp-service || true &&
+                  sudo docker rm replyly-whatsapp-service || true &&
+                  sudo docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0
+                  "
