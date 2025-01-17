@@ -67,6 +67,7 @@ jobs:
                 echo ${{ secrets.GCP_JSON_KEY }} >> /tmp/key.json &&
                 export GOOGLE_APPLICATION_CREDENTIALS=/tmp/key.json &&
                 gcloud auth activate-service-account --key-file=\$GOOGLE_APPLICATION_CREDENTIALS &&
+                gcloud auth configure-docker gcr.io &&
                 docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
                 docker stop replyly-whatsapp-service || true &&
                 docker rm replyly-whatsapp-service || true &&
