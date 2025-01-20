@@ -11,8 +11,8 @@ import { WAStatus } from "@/types";
 import type { Boom } from "@hapi/boom";
 import type { Response } from "express";
 import { toDataURL } from "qrcode";
-import type { WebSocket as WebSocketType } from "ws";
 import env from "@/config/env";
+import type {WebSocketClient} from "baileys/lib/Socket/Client";
 
 export type Session = WASocket & {
 	destroy: () => Promise<void>;
@@ -262,7 +262,21 @@ class WhatsappService {
 
 	static getSessionStatus(session: Session) {
 		const state = ["CONNECTING", "CONNECTED", "DISCONNECTING", "DISCONNECTED"];
-		let status = state[(session.ws as WebSocketType).readyState];
+
+		const socketStatus = (ws: WebSocketClient) => {
+			if (ws.isConnecting)
+				return 0;
+			else if (ws.isOpen)
+				return 1;
+			else if (ws.isClosing)
+				return 2;
+			else if (ws.isClosed)
+				return 3;
+			else
+				throw new Error("Unknown socket status");
+		};
+
+		let status = state[socketStatus(session.ws)];
 		status = session.user ? "AUTHENTICATED" : status;
 		return session.waStatus !== WAStatus.Unknown ? session.waStatus : status.toLowerCase();
 	}
