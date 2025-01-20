@@ -66,8 +66,8 @@ jobs:
                 gcloud compute ssh replyly-whatsapp-server --zone us-west2-a --command "
                 gcloud auth activate-service-account --key-file=/home/cfr4123/key.json &&
                 gcloud auth configure-docker gcr.io &&
-                docker pull gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0 &&
+                docker pull gcr.io/micro-raceway-447720-c1/replyly-whatsapp-service:v1.0.0 &&
                 docker stop replyly-whatsapp-service || true &&
                 docker rm replyly-whatsapp-service || true &&
-                docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ vars.GCP_APP_NAME }}:v1.0.0
+                docker run -d --name replyly-whatsapp-service -p 3030:3030 gcr.io/micro-raceway-447720-c1/replyly-whatsapp-service:v1.0.0
                 "
