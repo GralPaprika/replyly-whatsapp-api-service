@@ -45,7 +45,11 @@ export const send: RequestHandler = async (req, res) => {
 		if (!validJid) return res.status(400).json({ error: "JID does not exists" });
 
 		await updatePresence(session, WAPresence.Available, validJid);
-		const result = await session.sendMessage(validJid, message, options);
+		const result = await session.sendMessage(validJid, message, {
+			// ephemeralExpiration: 7776000,
+			// disappearingMessagesInChat: false,
+			...options
+		});
 		await upsert(sessionId, validJid, result);
 		emitEvent("send.message", sessionId, { jid: validJid, result });
 		res.status(200).json(result);
@@ -83,7 +87,11 @@ export const sendBulk: RequestHandler = async (req, res) => {
 			if (index > 0) await delayMs(delay);
 
 			await updatePresence(session, WAPresence.Available, jid);
-			const result = await session.sendMessage(jid, message, options);
+			const result = await session.sendMessage(jid, message, {
+				// ephemeralExpiration: 7776000,
+				// disappearingMessagesInChat: false,
+				...options
+			});
 			results.push({ index, result });
 			emitEvent("send.message", sessionId, { jid, result });
 		} catch (e) {

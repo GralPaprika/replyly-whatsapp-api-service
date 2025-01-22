@@ -16,6 +16,22 @@ COPY . .
 # Build the project
 RUN npm run build
 
+ENV PORT="3030"
+ENV NODE_ENV="development"
+ENV URL_WEBHOOK="http://localhost:3000/api/whatsapp"
+ENV ENABLE_WEBHOOK="true"
+ENV ENABLE_WEBSOCKET="true"
+ENV BOT_NAME="Replyly"
+ENV DATABASE_URL="postgresql://postgres:xtx2hwz_FXY_ywn-twm@db.cvnyihjjkgiezgzoknmc.supabase.co:5432/postgres"
+ENV LOG_LEVEL="debug"
+ENV RECONNECT_INTERVAL="5000"
+ENV MAX_RECONNECT_RETRIES="5"
+ENV SSE_MAX_QR_GENERATION="10"
+ENV SESSION_CONFIG_ID="session-config"
+ENV PULL_CHAT_HISTORY="false"
+ENV API_KEY="d4f7e8b9c2a1d3e4f5g6h7"
+
+
 # Expose the port the app runs on
 EXPOSE 3030
 

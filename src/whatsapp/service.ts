@@ -193,11 +193,11 @@ class WhatsappService {
 			generateHighQualityLinkPreview: true,
 			syncFullHistory: false,
 			...socketConfig,
+			qrTimeout: 30000,
 			auth: {
 				creds: state.creds,
 				keys: makeCacheableSignalKeyStore(state.keys, logger),
 			},
-			version: [2, 3000, 1015901307],
 			logger,
 			shouldIgnoreJid: (jid) => isJidBroadcast(jid),
 			getMessage: async (key) => {
@@ -208,7 +208,7 @@ class WhatsappService {
 			},
 			shouldSyncHistoryMessage: () => {
 				return false;
-			}
+			},
 		});
 
 		const store = new Store(sessionId, socket.ev);
