@@ -12,6 +12,7 @@ interface CustomProcessEnv {
 	ENABLE_WEBSOCKET?: boolean;
 	BOT_NAME?: string;
 	DATABASE_URL?: string;
+	DATABASE_PRISMA?: string;
 	LOG_LEVEL?: LogLevel;
 	RECONNECT_INTERVAL?: number;
 	MAX_RECONNECT_RETRIES?: number;
@@ -30,6 +31,7 @@ const envSchema = z
 		ENABLE_WEBSOCKET: z.boolean(),
 		BOT_NAME: z.string().optional().default("Baileys Bot"),
 		DATABASE_URL: z.string(),
+		DATABASE_PRISMA: z.string(),
 		LOG_LEVEL: z.nativeEnum(LogLevel).default(LogLevel.INFO),
 		RECONNECT_INTERVAL: z.number().default(0),
 		MAX_RECONNECT_RETRIES: z.number().default(5),
@@ -56,6 +58,7 @@ const processEnv: Partial<CustomProcessEnv> = {
 	ENABLE_WEBSOCKET: process.env.ENABLE_WEBSOCKET === "true",
 	BOT_NAME: process.env.BOT_NAME,
 	DATABASE_URL: process.env.DATABASE_URL,
+	DATABASE_PRISMA: process.env.DATABASE_PRISMA,
 	LOG_LEVEL: process.env.LOG_LEVEL as LogLevel,
 	RECONNECT_INTERVAL: process.env.RECONNECT_INTERVAL
 		? Number(process.env.RECONNECT_INTERVAL)
