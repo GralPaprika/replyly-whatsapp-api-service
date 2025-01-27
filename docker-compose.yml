@@ -14,7 +14,6 @@ services:
             - "3030:3030"
         environment:
             DATABASE_URL: ${DATABASE_URL}
-            DATABASE_PRISMA: ${DATABASE_PRISMA}
             PORT: ${PORT}
             NODE_ENV: ${NODE_ENV}
             URL_WEBHOOK: ${URL_WEBHOOK}
