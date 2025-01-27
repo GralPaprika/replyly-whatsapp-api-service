@@ -13,9 +13,6 @@ RUN npm install
 # Copy the rest of the application code
 COPY . .
 
-# Build the project
-RUN npm run build
-
 ENV PORT="3030"
 ENV NODE_ENV="development"
 ENV URL_WEBHOOK="http://localhost:3000/api/whatsapp"
@@ -30,6 +27,9 @@ ENV SSE_MAX_QR_GENERATION="10"
 ENV SESSION_CONFIG_ID="session-config"
 ENV PULL_CHAT_HISTORY="false"
 ENV API_KEY="d4f7e8b9c2a1d3e4f5g6h7"
+
+# Build the project
+RUN npm run build
 
 
 # Expose the port the app runs on
