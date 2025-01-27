@@ -7,11 +7,11 @@ WORKDIR /app
 # Copy package.json and package-lock.json
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install
-
 # Copy the rest of the application code
 COPY . .
+
+# Install dependencies
+RUN npm install
 
 ENV PORT="3030"
 ENV NODE_ENV="development"
@@ -30,7 +30,6 @@ ENV API_KEY="d4f7e8b9c2a1d3e4f5g6h7"
 
 # Build the project
 RUN npm run build
-
 
 # Expose the port the app runs on
 EXPOSE 3030
