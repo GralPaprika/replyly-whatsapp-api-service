@@ -7,7 +7,7 @@ config();
 interface CustomProcessEnv {
 	PORT?: number;
 	NODE_ENV?: "development" | "production" | "test";
-	URL_WEBHOOK?: string;
+	WEBHOOK_URL?: string;
 	ENABLE_WEBHOOK?: boolean;
 	ENABLE_WEBSOCKET?: boolean;
 	BOT_NAME?: string;
@@ -25,7 +25,7 @@ const envSchema = z
 	.object({
 		PORT: z.number(),
 		NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-		URL_WEBHOOK: z.string().optional(),
+		WEBHOOK_URL: z.string().optional(),
 		ENABLE_WEBHOOK: z.boolean(),
 		ENABLE_WEBSOCKET: z.boolean(),
 		BOT_NAME: z.string().optional().default("Baileys Bot"),
@@ -39,11 +39,11 @@ const envSchema = z
 		API_KEY: z.string(),
 	})
 	.superRefine((data, ctx) => {
-		if (data.ENABLE_WEBHOOK && !data.URL_WEBHOOK) {
+		if (data.ENABLE_WEBHOOK && !data.WEBHOOK_URL) {
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
-				message: "URL_WEBHOOK is required when ENABLE_WEBHOOK is true",
-				path: ["URL_WEBHOOK"],
+				message: "WEBHOOK_URL is required when ENABLE_WEBHOOK is true",
+				path: ["WEBHOOK_URL"],
 			});
 		}
 	});
@@ -51,7 +51,7 @@ const envSchema = z
 const processEnv: Partial<CustomProcessEnv> = {
 	PORT: process.env.PORT ? Number(process.env.PORT) : 3000,
 	NODE_ENV: process.env.NODE_ENV as "development" | "production" | "test",
-	URL_WEBHOOK: process.env.URL_WEBHOOK,
+	WEBHOOK_URL: process.env.WEBHOOK_URL,
 	ENABLE_WEBHOOK: process.env.ENABLE_WEBHOOK === "true",
 	ENABLE_WEBSOCKET: process.env.ENABLE_WEBSOCKET === "true",
 	BOT_NAME: process.env.BOT_NAME,

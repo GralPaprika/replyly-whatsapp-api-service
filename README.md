@@ -57,7 +57,7 @@ PORT="3000"
 NODE_ENV="development"
 
 # Global URL Webhook
-URL_WEBHOOK="http://localhost:3000/webhook"
+WEBHOOK_URL="http://localhost:3000/webhook"
 
 # Enable Webhook
 ENABLE_WEBHOOK="true"

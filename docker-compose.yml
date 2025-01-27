@@ -16,7 +16,7 @@ services:
             DATABASE_URL: ${DATABASE_URL}
             PORT: ${PORT}
             NODE_ENV: ${NODE_ENV}
-            URL_WEBHOOK: ${URL_WEBHOOK}
+            WEBHOOK_URL: ${WEBHOOK_URL}
             ENABLE_WEBHOOK: ${ENABLE_WEBHOOK}
             ENABLE_WEBSOCKET: ${ENABLE_WEBSOCKET}
             BOT_NAME: ${BOT_NAME}
