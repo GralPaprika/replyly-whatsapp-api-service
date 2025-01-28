@@ -15,7 +15,7 @@ router.get("/", (req, res) => {
 	if (req.query.var)
 		res.json({ message: env[req.query.var as string] });
 	else
-		res.json({ message: "API is running" });
+		res.send("OK");
 });
 router.use("/sessions", sessionRoutes);
 router.use("/:sessionId/chats", apiKeyValidator, chatRoutes);
