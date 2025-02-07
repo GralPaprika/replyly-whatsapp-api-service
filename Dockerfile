@@ -34,8 +34,8 @@ RUN npm run build
 # Expose the port the app runs on
 EXPOSE 3030
 
-RUN npx prisma migrate deploy
-RUN npx prisma db push
+CMD ["npx", "prisma", "migrate", "deploy"]
+CMD ["npx", "prisma", "db", "push"]
 
 # Define the command to run the app
 CMD ["npm", "start"]
