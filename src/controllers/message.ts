@@ -167,6 +167,21 @@ export const deleteMessage: RequestHandler = async (req, res) => {
 	}
 };
 
+export const readMessage: RequestHandler = async (req, res) => {
+	try {
+		const sessionId = req.params.sessionId;
+
+		const session = WhatsappService.getSession(sessionId)!;
+
+		await session.readMessages([req.body]);
+		res.status(200).json({ message: "Read status updated", success: true });
+	} catch (e) {
+		const message = "An error occurred during updating message read status send";
+		logger.error(e, message);
+		res.status(500).json({ error: message, success: false });
+	}
+};
+
 async function upsert(sessionId: string, jid: string, message: proto.IWebMessageInfo) {
 	const data = transformPrisma(message) as MakeTransformedPrisma<Message>;
 

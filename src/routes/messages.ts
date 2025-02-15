@@ -54,5 +54,12 @@ router.delete(
 	sessionValidator,
 	message.deleteMessage,
 );
+router.post(
+	"/read",
+	body("remoteJid").isString().notEmpty(),
+	body("fromMe").isBoolean().notEmpty(),
+	body("id").isString().notEmpty(),
+	message.readMessage,
+);
 
 export default router;
