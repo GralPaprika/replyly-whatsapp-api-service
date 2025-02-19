@@ -193,7 +193,8 @@ class WhatsappService {
 			generateHighQualityLinkPreview: true,
 			syncFullHistory: false,
 			...socketConfig,
-			qrTimeout: 30000,
+			qrTimeout: 60000,
+			connectTimeoutMs: 600000,
 			auth: {
 				creds: state.creds,
 				keys: makeCacheableSignalKeyStore(state.keys, logger),
