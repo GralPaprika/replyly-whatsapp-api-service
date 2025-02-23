@@ -21,6 +21,7 @@ interface CustomProcessEnv {
 	SESSION_CONFIG_ID?: string;
 	PULL_CHAT_HISTORY?: boolean;
 	API_KEY?: string;
+	WEBHOOK_API_KEY?: string;
 }
 
 const envSchema = z
@@ -41,6 +42,7 @@ const envSchema = z
 		SESSION_CONFIG_ID: z.string().optional().default("session-config"),
 		PULL_CHAT_HISTORY: z.boolean().default(false),
 		API_KEY: z.string(),
+		WEBHOOK_API_KEY: z.string(),
 	})
 	.superRefine((data, ctx) => {
 		if (data.ENABLE_WEBHOOK && !data.WEBHOOK_URL) {
@@ -79,6 +81,7 @@ const processEnv: Partial<CustomProcessEnv> = {
 	SESSION_CONFIG_ID: process.env.SESSION_CONFIG_ID,
 	PULL_CHAT_HISTORY: process.env.PULL_CHAT_HISTORY === "true",
 	API_KEY: process.env.API_KEY,
+	WEBHOOK_API_KEY: process.env.WEBHOOK_API_KEY,
 };
 
 type EnvInput = z.input<typeof envSchema>;
