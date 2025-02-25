@@ -35,12 +35,19 @@ export async function sendWebhook(
 	message?: string,
 ) {
 	try {
-		await axios.post(`${env.WEBHOOK_URL}/${sessionId}`, {
+		const body = {
 			event,
 			data,
 			status,
 			message,
-		});
+		};
+
+		const headers = {
+			"Content-Type": "application/json",
+			"x-api-key": env.WEBHOOK_API_KEY,
+		};
+
+		await axios.post(`${env.WEBHOOK_URL}/${sessionId}`, body, { headers });
 	} catch (e) {
 		console.error("Error sending webhook", e);
 	}

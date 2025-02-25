@@ -27,6 +27,7 @@ services:
             SESSION_CONFIG_ID: ${SESSION_CONFIG_ID}
             PULL_CHAT_HISTORY: ${PULL_CHAT_HISTORY}
             API_KEY: ${API_KEY}
+            WEBHOOK_API_KEY: ${WEBHOOK_API_KEY}
         networks:
             - wpp-net
 
