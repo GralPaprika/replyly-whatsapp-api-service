@@ -5,6 +5,7 @@ dist/
 debug/
 prisma/migrations/
 .env
+.env.*
 *.tgz
 *.log
 tsconfig.tsbuildinfo

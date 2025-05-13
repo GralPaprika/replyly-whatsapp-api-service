@@ -13,6 +13,7 @@ import type { Response } from "express";
 import { toDataURL } from "qrcode";
 import env from "@/config/env";
 import type {WebSocketClient} from "baileys/lib/Socket/Client";
+import { sendSessionDisconnectedMail } from "@/utils/mail-sender";
 
 export type Session = WASocket & {
 	destroy: () => Promise<void>;
@@ -97,6 +98,19 @@ class WhatsappService {
 			const doNotReconnect = !WhatsappService.shouldReconnect(sessionId);
 
 			WhatsappService.updateWaConnection(sessionId, WAStatus.Disconected);
+
+			sendSessionDisconnectedMail(
+				sessionId,
+				this.disconnectReasonToString(code),
+				(error) => {
+					logger.error(error, "Error sending email");
+				},
+				(info) => {
+					logger.info(info, "Email sent successfully");
+				},
+			);
+
+			logger.info({ sessionId, code, reason: this.disconnectReasonToString(code) });
 
 			if (code === DisconnectReason.loggedOut || doNotReconnect) {
 				if (res) {
@@ -326,6 +340,33 @@ class WhatsappService {
 	static async jidExists(session: Session, jid: string, type: "group" | "number" = "number") {
 		const validJid = await this.validJid(session, jid, type);
 		return !!validJid;
+	}
+
+	private static disconnectReasonToString(reason: DisconnectReason) {
+		switch (reason) {
+			case DisconnectReason.connectionClosed:
+				return "Connection closed";
+			case DisconnectReason.connectionLost:
+				return "Connection lost";
+			case DisconnectReason.connectionReplaced:
+				return "Connection replaced";
+			case DisconnectReason.timedOut:
+				return "Connection timed out";
+			case DisconnectReason.loggedOut:
+				return "Logged out";
+			case DisconnectReason.badSession:
+				return "Bad session";
+			case DisconnectReason.restartRequired:
+				return "Restart required";
+			case DisconnectReason.multideviceMismatch:
+				return "Multidevice mismatch";
+			case DisconnectReason.forbidden:
+				return "Forbidden";
+			case DisconnectReason.unavailableService:
+				return "Service unavailable";
+			default:
+				return "Unknown reason";
+		}
 	}
 }
 

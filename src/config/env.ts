@@ -22,6 +22,11 @@ interface CustomProcessEnv {
 	PULL_CHAT_HISTORY?: boolean;
 	API_KEY?: string;
 	WEBHOOK_API_KEY?: string;
+	SMTP_SERVER_HOST?: string;
+	SMTP_SERVER_PORT?: number;
+	SMPT_SERVER_SECURE?: boolean;
+	SMTP_SERVER_USER?: string;
+	SMTP_SERVER_PASSWORD?: string;
 }
 
 const envSchema = z
@@ -43,6 +48,11 @@ const envSchema = z
 		PULL_CHAT_HISTORY: z.boolean().default(false),
 		API_KEY: z.string(),
 		WEBHOOK_API_KEY: z.string(),
+		SMTP_SERVER_HOST: z.string().optional(),
+		SMTP_SERVER_PORT: z.number().default(587),
+		SMTP_SERVER_SECURE: z.boolean().default(false),
+		SMTP_SERVER_USER: z.string().optional(),
+		SMTP_SERVER_PASSWORD: z.string().optional(),
 	})
 	.superRefine((data, ctx) => {
 		if (data.ENABLE_WEBHOOK && !data.WEBHOOK_URL) {
@@ -82,6 +92,12 @@ const processEnv: Partial<CustomProcessEnv> = {
 	PULL_CHAT_HISTORY: process.env.PULL_CHAT_HISTORY === "true",
 	API_KEY: process.env.API_KEY,
 	WEBHOOK_API_KEY: process.env.WEBHOOK_API_KEY,
+	SMTP_SERVER_HOST: process.env.SMTP_SERVER_HOST,
+	SMTP_SERVER_PORT: process.env.SMTP_SERVER_PORT
+		? Number(process.env.SMTP_SERVER_PORT)
+		: undefined,
+	SMTP_SERVER_USER: process.env.SMTP_SERVER_USER,
+	SMTP_SERVER_PASSWORD: process.env.SMTP_SERVER_PASSWORD,
 };
 
 type EnvInput = z.input<typeof envSchema>;
