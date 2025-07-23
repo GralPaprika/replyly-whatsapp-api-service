@@ -99,16 +99,16 @@ class WhatsappService {
 
 			WhatsappService.updateWaConnection(sessionId, WAStatus.Disconected);
 
-			sendSessionDisconnectedMail(
-				sessionId,
-				this.disconnectReasonToString(code),
-				(error) => {
-					logger.error(error, "Error sending email");
-				},
-				(info) => {
-					logger.info(info, "Email sent successfully");
-				},
-			);
+			// sendSessionDisconnectedMail(
+			// 	sessionId,
+			// 	this.disconnectReasonToString(code),
+			// 	(error) => {
+			// 		logger.error(error, "Error sending email");
+			// 	},
+			// 	(info) => {
+			// 		logger.info(info, "Email sent successfully");
+			// 	},
+			// );
 
 			logger.info({ sessionId, code, reason: this.disconnectReasonToString(code) });
 
