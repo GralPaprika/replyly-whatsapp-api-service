@@ -1,10 +1,8 @@
-# Baileys API
+# Replyly – WhatsApp Message API
 
-Baileys is a simple, fast and easy to use WhatsApp Web API written in TypeScript. It is designed to be simple to use and is optimized for usage in Node.js.
+Service that intercepts WhatsApp messages and notifies registered listeners through a webhook.
 
-An implementation of [@WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys) as a simple REST API with multiple device support
-
-Project continued from [@ookamiiixd/baileys-api](https://github.com/ookamiiixd/baileys-api/)
+Its a fork from the project [Baileys API](https://github.com/nizarfadlan/baileys-api).
 
 ## Requirements
 
